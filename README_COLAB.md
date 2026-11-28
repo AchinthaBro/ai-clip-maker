@@ -40,6 +40,39 @@ use DeepSeek (optional). For a Drive file instead: `--input-mode drive
 one-liner does **not** mount Google Drive by itself; for Drive mode use
 the OneClick notebook above, which mounts Drive for you.
 
+## 📋 Copy-paste code — run from the Colab console
+
+Open a **blank** Colab notebook, paste one of these code blocks into a
+cell and run it. Change only the link / file name / `--clips` number.
+
+**1) YouTube link mode:**
+
+```
+!git clone -q https://github.com/AchinthaBro/ai-clip-maker.git
+!pip install -q yt-dlp openai-whisper youtube-transcript-api requests
+!apt-get install -y -qq ffmpeg > /dev/null 2>&1
+!python ai-clip-maker/run_colab.py "https://www.youtube.com/live/91c96JtcIFg" --clips 3
+```
+
+Change the link in quotes to your video, and `--clips 3` to `--clips 10`
+for 10 clips. Note: a very popular video (like the IShowSpeed demo)
+can be blocked by YouTube as a bot in Colab — if it fails, use mode 2.
+
+**2) Google Drive file mode (no YouTube, no cookies, no bot check):**
+
+```
+!git clone -q https://github.com/AchinthaBro/ai-clip-maker.git
+!pip install -q yt-dlp openai-whisper youtube-transcript-api requests
+!apt-get install -y -qq ffmpeg > /dev/null 2>&1
+from google.colab import drive
+drive.mount('/content/drive')
+!python ai-clip-maker/run_colab.py --input-mode drive --drive-path "/content/drive/MyDrive/my-video.mp4" --clips 3
+```
+
+Replace `my-video.mp4` with your file's exact name in Drive. A Google
+sign-in popup appears once — sign in with the same account that has
+the video in its Drive.
+
 ## What it does
 
 1. Downloads **audio only** (not the big video file).
