@@ -52,6 +52,11 @@ In the cell labelled `CONFIG — EDIT THESE`, change:
   Shorts all work). The IShowSpeed link in there now is only a demo.
 - `NUM_CLIPS` — how many clips (1–10). Start with `3` for a first test.
 - `USE_AI` — `"deepseek"`, `"gemini"`, or `"none"`.
+- `INPUT_MODE` — `"link"` (default, paste a YouTube URL), `"upload"`
+  (upload a video file), or `"drive"` (use a file already in Google
+  Drive — easiest on a phone, no cookies needed). For `"drive"` also
+  set `DRIVE_PATH` to your file, e.g.
+  `"/content/drive/MyDrive/my-video.mp4"`.
 
 ### 4. Run it
 
@@ -112,6 +117,29 @@ bot check at all. Best for your own videos.
 **(d) Try a less popular / your own video.** Very popular videos (like
 the IShowSpeed demo) get blocked more often. A short video you own
 usually downloads fine.
+
+## 📁 No cookies? Use Google Drive — easiest on a phone
+
+Cookies are confusing — **ignore them completely** and use this instead:
+
+1. **Upload the video to Google Drive from your phone.** Open the
+   **Google Drive app** → **+ → Upload** → pick your video file
+   (mp4 / mov / mkv / webm). Wait until it finishes uploading.
+2. **In the notebook's config cell, set:**
+   ```
+   INPUT_MODE = "drive"
+   DRIVE_PATH = "/content/drive/MyDrive/my-video.mp4"
+   ```
+   Replace `my-video.mp4` with your file's **exact name** (spaces and
+   capitals must match). If your file is inside a folder in Drive, add
+   the folder too, e.g. `"/content/drive/MyDrive/Videos/my-video.mp4"`.
+3. **Run all cells** (Runtime → Run all). A Google sign-in popup will
+   appear once — sign in with the **same Google account** that has the
+   video in its Drive, and allow Colab to access it. That's it — no
+   YouTube, no yt-dlp, no bot check, no cookies.
+
+If the file name is wrong, the notebook prints the list of files in
+your Drive so you can copy the exact name and try again.
 
 ## Troubleshooting
 
