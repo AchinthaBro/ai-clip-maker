@@ -4,6 +4,42 @@ Paste a YouTube link, the AI watches the **full** video, and you download the
 best moments as vertical 9:16 clips. Nothing runs on your PC — everything
 runs free in Google Colab.
 
+## 🚀 One-click version — easiest, do this one
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AchinthaBro/ai-clip-maker/blob/main/AI_Clip_Maker_OneClick.ipynb)
+
+**3 steps, nothing else to click cell-by-cell:**
+
+1. **Click the badge above** — the OneClick notebook opens in Colab.
+   (Or open this link directly:
+   https://colab.research.google.com/github/AchinthaBro/ai-clip-maker/blob/main/AI_Clip_Maker_OneClick.ipynb)
+2. **Fill in the form at the top** — paste your YouTube link in
+   `VIDEO_URL` (the IShowSpeed link in there is only a demo). The
+   DeepSeek key is **optional** — leave it empty and it still works
+   (keyword scoring). `NUM_CLIPS` is `3` for a first test — change it
+   to `10` later. For a file in Google Drive instead of a link, pick
+   `INPUT_MODE = "drive"` and type its `DRIVE_PATH`.
+3. **Runtime → Run all, then wait.** The one big cell does everything
+   by itself — installs, downloads the audio, Whisper listens to the
+   whole video, DeepSeek picks the best moments, cuts vertical 9:16
+   clips with captions, and downloads `clips.zip` at the end. It prints
+   `DONE — download clips.zip below` when it finishes.
+
+**Even simpler — one command in a blank Colab notebook:** open a fresh
+notebook at https://colab.research.google.com, paste this ONE line into
+a cell and run it (change the link and `--clips 3` to your own):
+
+```
+!git clone -q https://github.com/AchinthaBro/ai-clip-maker.git && pip install -q yt-dlp openai-whisper youtube-transcript-api requests && apt-get install -y -qq ffmpeg > /dev/null 2>&1; python ai-clip-maker/run_colab.py "https://www.youtube.com/live/91c96JtcIFg" --clips 3
+```
+
+That clones this repo and runs `run_colab.py` — the same pipeline as
+the notebook, as a script. Add `--api-key "sk-..."` after the link to
+use DeepSeek (optional). For a Drive file instead: `--input-mode drive
+--drive-path /content/drive/MyDrive/my-video.mp4` — but note the
+one-liner does **not** mount Google Drive by itself; for Drive mode use
+the OneClick notebook above, which mounts Drive for you.
+
 ## What it does
 
 1. Downloads **audio only** (not the big video file).
@@ -172,5 +208,7 @@ for the built-in fallback moments, not permission to reuse it.
 
 | File | What it is |
 |---|---|
-| `AI_Clip_Maker_Colab.ipynb` | The notebook — upload this to Colab |
+| `AI_Clip_Maker_OneClick.ipynb` | **Use this one** — 2 cells only: a form, then one cell that does everything |
+| `AI_Clip_Maker_Colab.ipynb` | The original notebook — 11 cells, one step per cell (same pipeline) |
+| `run_colab.py` | The same pipeline as a script — for the one-line command above |
 | `README_COLAB.md` | This file |
