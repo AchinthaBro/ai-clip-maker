@@ -87,6 +87,32 @@ line per clip — run those one by one.
   "tiny"` (already the default — fastest).
 - A T4 GPU runtime makes Whisper much faster than CPU.
 
+## 🤖 Bot error? — "Sign in to confirm you're not a bot"
+
+YouTube sometimes blocks Colab's shared IP addresses and yt-dlp fails with
+`Sign in to confirm you're not a bot` / `Audio download failed`. Try these
+in order — (a) is the quickest, (c) always works:
+
+**(a) Update yt-dlp and retry.** Re-run the **setup cell** (it installs the
+latest yt-dlp), then re-run the download cell. Sometimes waiting a while
+and retrying is enough.
+
+**(b) Use cookies.txt.** In Chrome on your computer, install the extension
+**"Get cookies.txt LOCALLY"**, go to **youtube.com while logged in**,
+export `cookies.txt`, then in Colab upload it (left **Files** panel →
+upload icon) and set in the config cell: `COOKIES_FILE = "cookies.txt"`.
+Now every yt-dlp call uses your logged-in cookies. Never share
+`cookies.txt` or put it on GitHub — it is like your login.
+
+**(c) Upload your own video file instead of a link.** In the config cell
+set `INPUT_MODE = "upload"`, run the **upload cell** and pick your video
+file (mp4/mov/mkv/webm). This skips YouTube and yt-dlp completely — no
+bot check at all. Best for your own videos.
+
+**(d) Try a less popular / your own video.** Very popular videos (like
+the IShowSpeed demo) get blocked more often. A short video you own
+usually downloads fine.
+
 ## Troubleshooting
 
 - **HTTP 429 / "Too Many Requests"** — YouTube is rate-limiting. Wait a
